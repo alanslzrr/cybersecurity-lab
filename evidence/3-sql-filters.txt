@@ -1,0 +1,63 @@
+
+-- 1. Failed logins outside working hours
+MariaDB [brisa]> SELECT COUNT(*) AS failed_out_of_hours FROM login_events WHERE success = 0 AND (TIME(happened) < 
+'07:00' OR TIME(happened) >= '19:00');
++---------------------+
+| failed_out_of_hours |
++---------------------+
+|                  15 |
++---------------------+
+
+-- 2. Which of them happened on 9 May
+MariaDB [brisa]> SELECT happened, username, country, source_ip FROM login_events WHERE success = 0 AND 
+(TIME(happened) < '07:00' OR TIME(happened) >= '19:00') AND DATE(happened) = '2024-05-09' ORDER BY happened;
++---------------------+----------+---------+--------------+
+| happened            | username | country | source_ip    |
++---------------------+----------+---------+--------------+
+| 2024-05-09 02:10:00 | larce24  | RO      | 203.0.113.45 |
+| 2024-05-09 02:11:00 | larce24  | RO      | 203.0.113.45 |
+| 2024-05-09 02:12:00 | larce24  | RO      | 203.0.113.45 |
+| 2024-05-09 02:13:00 | larce24  | RO      | 203.0.113.45 |
+| 2024-05-09 22:06:59 | gferro58 | ES      | 10.20.1.35   |
++---------------------+----------+---------+--------------+
+
+-- 3. Logins from countries where the company does not operate
+MariaDB [brisa]> SELECT country, COUNT(*) AS events, SUM(success) AS successful FROM login_events WHERE country NOT 
+IN ('ES', 'PT', 'FR') GROUP BY country;
++---------+--------+------------+
+| country | events | successful |
++---------+--------+------------+
+| RO      |      6 |          2 |
++---------+--------+------------+
+
+-- 4. Active staff in either Madrid office who work in Finance or Sales
+MariaDB [brisa]> SELECT employee_id, username, department, office FROM employees WHERE office LIKE 'Madrid-%' AND 
+department IN ('Finance', 'Sales') AND left_on IS NULL ORDER BY department, employee_id;
++-------------+-----------+------------+----------+
+| employee_id | username  | department | office   |
++-------------+-----------+------------+----------+
+|           8 | ogil08    | Finance    | Madrid-1 |
+|          19 | aduarte19 | Finance    | Madrid-2 |
+|          21 | degea21   | Finance    | Madrid-2 |
+|          35 | bbello35  | Finance    | Madrid-1 |
+|          37 | farce37   | Finance    | Madrid-2 |
+|          44 | dgil44    | Finance    | Madrid-1 |
+|          51 | hegea51   | Finance    | Madrid-1 |
+|          53 | lharo53   | Finance    | Madrid-1 |
+|          57 | dibarra57 | Finance    | Madrid-1 |
+|           1 | mjurado01 | Sales      | Madrid-1 |
+|           2 | harce02   | Sales      | Madrid-1 |
+|           3 | lgil03    | Sales      | Madrid-1 |
+|           4 | fibarra04 | Sales      | Madrid-2 |
+|          10 | cduarte10 | Sales      | Madrid-2 |
+|          30 | parce30   | Sales      | Madrid-1 |
+|          58 | gferro58  | Sales      | Madrid-1 |
++-------------+-----------+------------+----------+
+
+-- 5. Everyone outside IT who needs the new policy notice
+MariaDB [brisa]> SELECT COUNT(*) AS recipients FROM employees WHERE NOT department = 'IT' AND left_on IS NULL;
++------------+
+| recipients |
++------------+
+|         47 |
++------------+

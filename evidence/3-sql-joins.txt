@@ -1,0 +1,65 @@
+
+-- 1. INNER JOIN: devices that have gone more than 180 days without patches, with their user
+MariaDB [brisa]> SELECT d.device_id, d.system_name, d.last_patched, e.username, e.department FROM devices AS d INNER 
+JOIN employees AS e ON e.employee_id = d.employee_id WHERE d.last_patched < DATE_SUB('2024-05-13', INTERVAL 180 DAY) 
+ORDER BY d.last_patched;
++-----------+--------------+--------------+-----------+------------+
+| device_id | system_name  | last_patched | username  | department |
++-----------+--------------+--------------+-----------+------------+
+| BR-043    | Windows 11   | 2023-10-14   | legea43   | Sales      |
+| BR-020    | Windows 11   | 2023-10-19   | kharo20   | Operations |
+| BR-007    | macOS 14     | 2023-10-20   | mcano07   | Operations |
+| BR-034    | macOS 14     | 2023-10-20   | dcano34   | IT         |
+| BR-030    | Windows 10   | 2023-10-21   | parce30   | Sales      |
+| BR-025    | macOS 14     | 2023-10-25   | gbello25  | IT         |
+| BR-029    | Windows 11   | 2023-11-06   | djurado29 | Sales      |
+| BR-047    | Ubuntu 22.04 | 2023-11-06   | eibarra47 | IT         |
+| BR-048    | Windows 11   | 2023-11-08   | gjurado48 | Sales      |
+| BR-036    | Windows 10   | 2023-11-12   | cegea36   | Marketing  |
++-----------+--------------+--------------+-----------+------------+
+
+-- 2. LEFT JOIN: devices without a user
+MariaDB [brisa]> SELECT COUNT(*) AS devices, COUNT(e.employee_id) AS assigned, SUM(e.employee_id IS NULL) AS 
+unassigned FROM devices AS d LEFT JOIN employees AS e ON e.employee_id = d.employee_id;
++---------+----------+------------+
+| devices | assigned | unassigned |
++---------+----------+------------+
+|      70 |       52 |         18 |
++---------+----------+------------+
+
+-- 3. RIGHT JOIN: active employees without a device
+MariaDB [brisa]> SELECT e.username, e.department, e.office FROM devices AS d RIGHT JOIN employees AS e ON 
+e.employee_id = d.employee_id WHERE d.device_id IS NULL AND e.left_on IS NULL ORDER BY e.username;
++-----------+------------+------------+
+| username  | department | office     |
++-----------+------------+------------+
+| dibarra57 | Finance    | Madrid-1   |
+| gferro58  | Sales      | Madrid-1   |
+| ggil59    | Finance    | Remote     |
+| igil56    | Marketing  | Madrid-2   |
+| jgil54    | Marketing  | Madrid-1   |
+| lharo53   | Finance    | Madrid-1   |
+| pduarte55 | Sales      | Valencia-1 |
++-----------+------------+------------+
+
+-- 4. Accounts used after the person left the company
+MariaDB [brisa]> SELECT e.username, e.left_on, l.source_ip, l.country, COUNT(*) AS attempts, SUM(l.success) AS 
+successful, MIN(l.happened) AS first_seen FROM login_events AS l INNER JOIN employees AS e ON e.username = l.username 
+WHERE l.happened > e.left_on GROUP BY e.username, e.left_on, l.source_ip, l.country;
++----------+------------+--------------+---------+----------+------------+---------------------+
+| username | left_on    | source_ip    | country | attempts | successful | first_seen          |
++----------+------------+--------------+---------+----------+------------+---------------------+
+| larce24  | 2024-02-08 | 203.0.113.45 | RO      |        6 |          2 | 2024-05-09 02:10:00 |
++----------+------------+--------------+---------+----------+------------+---------------------+
+
+-- 5. Devices still assigned to people who have left
+MariaDB [brisa]> SELECT d.device_id, e.username, e.left_on FROM devices AS d INNER JOIN employees AS e ON 
+e.employee_id = d.employee_id WHERE e.left_on IS NOT NULL ORDER BY d.device_id;
++-----------+-----------+------------+
+| device_id | username  | left_on    |
++-----------+-----------+------------+
+| BR-012    | nferro12  | 2024-01-27 |
+| BR-024    | larce24   | 2024-02-08 |
+| BR-036    | cegea36   | 2024-02-20 |
+| BR-048    | gjurado48 | 2024-03-03 |
++-----------+-----------+------------+
