@@ -1,0 +1,7 @@
+# Detection rules written for the captures of this laboratory.
+alert http any any -> $HOME_NET any (msg:"LAB Basic credentials without encryption"; flow:established,to_server; http.header; content:"Authorization|3a 20|Basic"; nocase; classtype:policy-violation; priority:2; sid:1000001; rev:1;)
+alert dns $HOME_NET any -> any 53 (msg:"LAB DNS query for a look-alike domain"; dns.query; content:"brisa-support.example"; nocase; endswith; classtype:bad-unknown; priority:2; sid:1000002; rev:1;)
+alert http $HOME_NET any -> any any (msg:"LAB Password submitted to a look-alike domain"; flow:established,to_server; http.method; content:"POST"; http.host; content:"brisa-support.example"; endswith; http.request_body; content:"pass="; classtype:credential-theft; priority:1; sid:1000003; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB Windows executable downloaded over HTTP"; flow:established,to_client; file.data; content:"MZ"; startswith; classtype:policy-violation; priority:1; sid:1000004; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"LAB Possible SYN flood"; flow:stateless; flags:S; threshold:type both, track by_dst, count 200, seconds 5; classtype:attempted-dos; priority:1; sid:1000005; rev:1;)
+alert tcp any any -> $HOME_NET ![80,443] (msg:"LAB Port scan"; flow:stateless; flags:S; threshold:type both, track by_src, count 50, seconds 5; classtype:attempted-recon; priority:2; sid:1000006; rev:1;)

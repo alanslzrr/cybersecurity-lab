@@ -1,0 +1,6 @@
+03-syn-flood 1000005 LAB Possible SYN flood x2
+04-admin-panel 1000001 LAB Basic credentials without encryption x7
+05-suspicious 1000002 LAB DNS query for a look-alike domain x6
+05-suspicious 1000003 LAB Password submitted to a look-alike domain x1
+05-suspicious 1000004 LAB Windows executable downloaded over HTTP x1
+05-suspicious 1000006 LAB Port scan x1
