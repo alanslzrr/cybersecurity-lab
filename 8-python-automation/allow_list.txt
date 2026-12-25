@@ -1,0 +1,11 @@
+# Administration workstations
+10.20.0.10
+10.20.0.11
+10.20.0.24
+# Suppliers with access to the order export
+192.0.2.18
+192.0.2.77
+198.51.100.0/28
+# Offices
+10.20.1.0/24
+2001:db8:20::/64

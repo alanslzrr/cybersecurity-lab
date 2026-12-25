@@ -1,0 +1,9 @@
+# Left the company on 8 February 2024
+10.20.0.24
+# Contract ended
+192.0.2.77
+198.51.100.0/24
+# Laptop reported as stolen, inside the office range
+10.20.1.57
+# Already removed last month
+203.0.113.9
