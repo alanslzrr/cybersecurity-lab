@@ -1,0 +1,50 @@
+
+# Alerts by capture: capture, rule, message, number of alerts
+$ lab/suricata/analyse.sh
+03-syn-flood 1000005 LAB Possible SYN flood x2
+04-admin-panel 1000001 LAB Basic credentials without encryption x7
+05-suspicious 1000002 LAB DNS query for a look-alike domain x6
+05-suspicious 1000003 LAB Password submitted to a look-alike domain x1
+05-suspicious 1000004 LAB Windows executable downloaded over HTTP x1
+05-suspicious 1000006 LAB Port scan x1
+
+# fast.log of the capture with suspicious activity
+$ cut -c1-170 fast.log
+12/25/2026-07:29:33.521987  [**] [1:1000002:1] LAB DNS query for a look-alike domain [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.20.0.10:39598 -
+12/25/2026-07:29:33.603357  [**] [1:1000002:1] LAB DNS query for a look-alike domain [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.20.0.10:39168 -
+12/25/2026-07:29:33.679049  [**] [1:1000002:1] LAB DNS query for a look-alike domain [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.20.0.10:44448 -
+12/25/2026-07:29:33.679125  [**] [1:1000002:1] LAB DNS query for a look-alike domain [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.20.0.10:49805 -
+12/25/2026-07:29:33.603928  [**] [1:1000003:1] LAB Password submitted to a look-alike domain [**] [Classification: Successful Credential Theft Detected] [Priority: 1] {TC
+12/25/2026-07:29:33.683556  [**] [1:1000004:1] LAB Windows executable downloaded over HTTP [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP
+12/25/2026-07:29:33.821415  [**] [1:1000006:1] LAB Port scan [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 10.20.0.99:45108 -> 10.20.0.10:107
+12/25/2026-07:29:33.603425  [**] [1:1000002:1] LAB DNS query for a look-alike domain [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.20.0.10:54135 -
+12/25/2026-07:29:33.521991  [**] [1:1000002:1] LAB DNS query for a look-alike domain [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.20.0.10:50203 -
+
+# One alert in eve.json
+$ jq 'select(.alert.signature_id==1000003) | {timestamp,src_ip,dest_ip,alert,http}' eve.json
+{
+  "timestamp": "2026-12-25T07:29:33.603928+0000",
+  "src_ip": "10.20.0.10",
+  "dest_ip": "10.20.0.66",
+  "alert": {
+    "signature_id": 1000003,
+    "signature": "LAB Password submitted to a look-alike domain",
+    "category": "Successful Credential Theft Detected",
+    "severity": 1
+  },
+  "http": {
+    "hostname": "signin.brisa-support.example",
+    "url": "/verify",
+    "http_method": "POST",
+    "status": 200
+  }
+}
+
+# Event types recorded besides the alerts
+$ jq -r .event_type eve.json | sort | uniq -c
+   9 alert
+  16 dns
+   5 fileinfo
+ 212 flow
+   4 http
+   1 stats

@@ -1,0 +1,14 @@
+
+# Activity generated for the detection exercise
+ws-010$ curl -s -o /dev/null -w '%{http_code}\n' http://shop.brisa.example/
+200
+ws-010$ curl -s -o /dev/null -w '%{http_code}\n' http://signin.brisa-support.example/
+200
+ws-010$ curl -s -d 'user=nvidal&pass=example-only' http://signin.brisa-support.example/verify
+ok
+ws-010$ curl -s -o /dev/null -w '%{http_code}\n' http://signin.brisa-support.example/files/update.exe
+200
+probe$ nmap -Pn -n -sS -p 1-200 --max-retries 0 10.20.0.10 | tail -3
+MAC Address: FA:92:92:79:0D:A3 (Unknown)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.08 seconds
