@@ -24,7 +24,7 @@ A technology company has suffered an attack attributed to APT34. Before estimati
 |---|---|---|---|
 | Initial access | Spear phishing, T1566 | Second factor resistant to phishing, attachment analysis | [5.4](../5-incident-response/5.4-journal-phishing.md), [7.3](../7-security-monitoring/7.3-elastic.md) |
 | Execution | PowerShell and other interpreters, T1059 | Script logging and signed scripts only | |
-| Credentials | Password spraying, T1110.003 | Search for successful logins after many failures | [7.2](../7-security-monitoring/7.2-splunk.md) |
+| Credentials | Brute force, T1110 | Search for successful logins after many failures | [7.2](../7-security-monitoring/7.2-splunk.md) |
 | Persistence | Valid accounts, T1078 | Review of accounts of former employees | [4.6](../4-assets-threats-vulnerabilities/4.6-access-control-review.md) |
 | Command and control | DNS, T1071.004 | Record DNS queries and look for unusual names | [7.1](../7-security-monitoring/7.1-suricata.md) |
 
