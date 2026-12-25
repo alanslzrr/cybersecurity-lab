@@ -1,0 +1,48 @@
+
+# Seven common passwords against the panel, without any limit
+probe$ for p in ...; do curl -u admin:$p http://shop.brisa.example/admin/; done
+123456     401
+password   401
+brisa      401
+admin      401
+outdoor    401
+admin123   401
+admin2024  200
+
+# Access log of the web server
+web$ tail -3 /var/log/nginx/shop.log
+10.20.0.99 - admin [25/Dec/2026:07:29:16 +0000] "GET /admin/ HTTP/1.1" 401 179 "curl/7.88.1"
+10.20.0.99 - admin [25/Dec/2026:07:29:16 +0000] "GET /admin/ HTTP/1.1" 401 179 "curl/7.88.1"
+10.20.0.99 - admin [25/Dec/2026:07:29:16 +0000] "GET /admin/ HTTP/1.1" 200 111 "curl/7.88.1"
+
+# The password can be read in the captured traffic
+web$ tcpdump -nn -A -r /captures/04-admin-panel.pcap 2>/dev/null | grep 'Authorization: Basic' | tail -1
+Authorization: Basic YWRtaW46YWRtaW4yMDI0
+web$ tcpdump -nn -A -r /captures/04-admin-panel.pcap 2>/dev/null | grep 'Authorization: Basic' | tail -1 | tr -d '\r' | awk '{print $3}' | base64 -d; echo
+admin:admin2024
+
+# After hardening
+probe$ curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}\n' http://shop.brisa.example/admin/
+301 -> https://shop.brisa.example/admin/
+probe$ for p in ...; do curl -k -u admin:$p https://shop.brisa.example/admin/; done
+123456     403
+password   403
+brisa      403
+admin      403
+outdoor    429
+admin123   429
+admin2024  429
+
+# Rate limit seen from the authorised workstation
+ws-010$ for p in ...; do curl -k -u admin:$p https://shop.brisa.example/admin/; done
+123456     401
+password   401
+brisa      401
+admin      401
+outdoor    429
+admin123   429
+admin2024  429
+
+# Authorised administrator with the new account
+ws-010$ curl -k -u ops-nvidal:****** https://shop.brisa.example/admin/
+200
