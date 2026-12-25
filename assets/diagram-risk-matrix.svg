@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 520" width="1000" height="520" role="img">
+<title>Risk matrix today and with the proposed measures</title>
+<defs><marker id="head7b8896" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7b8896"/></marker><marker id="head24557f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24557f"/></marker><marker id="heada83c32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a83c32"/></marker><marker id="head2a7353" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a7353"/></marker><marker id="head94630c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94630c"/></marker></defs>
+<rect width="1000" height="520" rx="14" fill="#ffffff"/>
+<text x="280" y="40" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">Today</text>
+<rect x="90" y="364" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="166" y="364" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="242" y="364" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="318" y="364" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="394" y="364" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<text x="76" y="405" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">1</text>
+<text x="126" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">1</text>
+<rect x="90" y="288" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="166" y="288" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="242" y="288" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<rect x="318" y="288" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<rect x="394" y="288" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<text x="76" y="329" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">2</text>
+<text x="202" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">2</text>
+<rect x="90" y="212" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="166" y="212" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<rect x="242" y="212" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<text x="278" y="253.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R8</text>
+<rect x="318" y="212" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<text x="354" y="253.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R6</text>
+<rect x="394" y="212" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<text x="430" y="242.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R3</text>
+<text x="430" y="264.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R7</text>
+<text x="76" y="253" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">3</text>
+<text x="278" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">3</text>
+<rect x="90" y="136" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="166" y="136" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<rect x="242" y="136" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<rect x="318" y="136" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<text x="354" y="166.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R4</text>
+<text x="354" y="188.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R5</text>
+<rect x="394" y="136" width="72" height="72" rx="6" fill="#f2b9b5"/>
+<text x="430" y="177.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R2</text>
+<text x="76" y="177" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">4</text>
+<text x="354" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">4</text>
+<rect x="90" y="60" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<rect x="166" y="60" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<rect x="242" y="60" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<rect x="318" y="60" width="72" height="72" rx="6" fill="#f2b9b5"/>
+<text x="354" y="101.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R1</text>
+<rect x="394" y="60" width="72" height="72" rx="6" fill="#f2b9b5"/>
+<text x="76" y="101" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">5</text>
+<text x="430" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">5</text>
+<text x="280" y="480" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">Impact</text>
+<text transform="translate(52 250) rotate(-90)" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">Probability</text>
+<text x="760" y="40" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">With the proposed measures</text>
+<rect x="570" y="364" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="646" y="364" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="722" y="364" width="72" height="72" rx="6" fill="#dcefe3"/>
+<text x="758" y="405.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R8</text>
+<rect x="798" y="364" width="72" height="72" rx="6" fill="#dcefe3"/>
+<text x="834" y="383.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R1</text>
+<text x="834" y="405.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R5</text>
+<text x="834" y="427.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R6</text>
+<rect x="874" y="364" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<text x="910" y="394.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R2</text>
+<text x="910" y="416.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R3</text>
+<text x="556" y="405" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">1</text>
+<text x="606" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">1</text>
+<rect x="570" y="288" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="646" y="288" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="722" y="288" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<text x="758" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R7</text>
+<rect x="798" y="288" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<text x="834" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">R4</text>
+<rect x="874" y="288" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<text x="556" y="329" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">2</text>
+<text x="682" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">2</text>
+<rect x="570" y="212" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="646" y="212" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<rect x="722" y="212" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<rect x="798" y="212" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<rect x="874" y="212" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<text x="556" y="253" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">3</text>
+<text x="758" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">3</text>
+<rect x="570" y="136" width="72" height="72" rx="6" fill="#dcefe3"/>
+<rect x="646" y="136" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<rect x="722" y="136" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<rect x="798" y="136" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<rect x="874" y="136" width="72" height="72" rx="6" fill="#f2b9b5"/>
+<text x="556" y="177" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">4</text>
+<text x="834" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">4</text>
+<rect x="570" y="60" width="72" height="72" rx="6" fill="#fcf0cc"/>
+<rect x="646" y="60" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<rect x="722" y="60" width="72" height="72" rx="6" fill="#f9d9c0"/>
+<rect x="798" y="60" width="72" height="72" rx="6" fill="#f2b9b5"/>
+<rect x="874" y="60" width="72" height="72" rx="6" fill="#f2b9b5"/>
+<text x="556" y="101" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">5</text>
+<text x="910" y="458" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">5</text>
+<text x="760" y="480" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">Impact</text>
+<text transform="translate(532 250) rotate(-90)" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#566473" text-anchor="middle">Probability</text>
+<rect x="330" y="494" width="14" height="14" rx="3" fill="#dcefe3"/>
+<text x="350" y="506" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Low</text>
+<rect x="425" y="494" width="14" height="14" rx="3" fill="#fcf0cc"/>
+<text x="445" y="506" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Medium</text>
+<rect x="520" y="494" width="14" height="14" rx="3" fill="#f9d9c0"/>
+<text x="540" y="506" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">High</text>
+<rect x="615" y="494" width="14" height="14" rx="3" fill="#f2b9b5"/>
+<text x="635" y="506" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Critical</text>
+</svg>
