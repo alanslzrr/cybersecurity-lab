@@ -1,0 +1,73 @@
+
+# Findings
+ws-010$ nmap -Pn -n -p 3306 10.20.0.30 | grep 3306/
+3306/tcp open  mysql
+MariaDB> SELECT User, Host, JSON_VALUE(Priv, '$.access') + 0 > 0 AS global_rights, JSON_VALUE(Priv, 
+'$.authentication_string') = '' AS empty_password FROM mysql.global_priv WHERE User NOT IN ('mariadb.sys', 
+'healthcheck') ORDER BY User, Host;
++--------+-----------+---------------+----------------+
+| User   | Host      | global_rights | empty_password |
++--------+-----------+---------------+----------------+
+| report | %         |             0 |              1 |
+| root   | %         |             1 |              0 |
+| root   | localhost |             1 |              0 |
+| shop   | %         |             1 |              0 |
++--------+-----------+---------------+----------------+
+MariaDB> SELECT @@require_secure_transport AS tls_required, @@local_infile AS local_infile;
++--------------+--------------+
+| tls_required | local_infile |
++--------------+--------------+
+|            0 |            1 |
++--------------+--------------+
+db$ mariadb -h 10.20.0.30 -u report --skip-password --skip-ssl-verify-server-cert -e 'SELECT COUNT(*) AS readable_employees FROM brisa.employees'
+readable_employees
+60
+db$ mariadb -h 10.20.0.30 -u shop -pshop -e 'SELECT COUNT(*) AS password_hashes FROM mysql.global_priv'
+password_hashes
+8
+db$ mariadb -h 10.20.0.30 -u root -plab-root -e 'SELECT CURRENT_USER() AS remote_administrator'
+remote_administrator
+root@%
+db$ mariadb -h 10.20.0.30 -u shop -pshop --skip-ssl -e 'SELECT 1 AS unencrypted_session'
+unencrypted_session
+1
+
+# Remediation (lab/sql/remediation.sql)
+applied without errors
+
+# Same checks after the remediation
+ws-010$ nmap -Pn -n -p 3306 10.20.0.30 | grep 3306/
+3306/tcp open  mysql
+MariaDB> SELECT User, Host, JSON_VALUE(Priv, '$.access') + 0 > 0 AS global_rights, JSON_VALUE(Priv, 
+'$.authentication_string') = '' AS empty_password FROM mysql.global_priv WHERE User NOT IN ('mariadb.sys', 
+'healthcheck') ORDER BY User, Host;
++--------+------------+---------------+----------------+
+| User   | Host       | global_rights | empty_password |
++--------+------------+---------------+----------------+
+| report | 10.20.0.10 |             0 |              0 |
+| root   | localhost  |             1 |              0 |
+| shop   | 10.20.0.%  |             0 |              0 |
++--------+------------+---------------+----------------+
+MariaDB> SELECT @@require_secure_transport AS tls_required, @@local_infile AS local_infile;
++--------------+--------------+
+| tls_required | local_infile |
++--------------+--------------+
+|            1 |            0 |
++--------------+--------------+
+db$ mariadb -h 10.20.0.30 -u report --skip-password --skip-ssl-verify-server-cert -e 'SELECT COUNT(*) AS readable_employees FROM brisa.employees'
+ERROR 1045 (28000): Access denied for user 'report'@'10.20.0.30' (using password: NO)
+db$ mariadb -h 10.20.0.30 -u shop -pshop -e 'SELECT COUNT(*) AS password_hashes FROM mysql.global_priv'
+ERROR 1045 (28000): Access denied for user 'shop'@'10.20.0.30' (using password: YES)
+db$ mariadb -h 10.20.0.30 -u root -plab-root -e 'SELECT CURRENT_USER() AS remote_administrator'
+ERROR 1045 (28000): Access denied for user 'root'@'10.20.0.30' (using password: YES)
+db$ mariadb -h 10.20.0.30 -u shop -pLab-shop-7Qv2xT9m -e 'SELECT COUNT(*) AS readable_devices FROM brisa.devices'
+readable_devices
+70
+db$ mariadb -h 10.20.0.30 -u shop -pLab-shop-7Qv2xT9m -e 'SELECT COUNT(*) FROM brisa.login_events'
+--------------
+SELECT COUNT(*) FROM brisa.login_events
+--------------
+
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'shop'@'10.20.0.30' for table `brisa`.`login_events`
+db$ mariadb -h 10.20.0.30 -u shop -pLab-shop-7Qv2xT9m --skip-ssl -e 'SELECT 1'
+ERROR 3159 (08004): Connections using insecure transport are prohibited while --require_secure_transport=ON.
