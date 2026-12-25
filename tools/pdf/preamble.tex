@@ -1,0 +1,61 @@
+\usepackage[a4paper,left=2.25cm,right=2.25cm,top=2.4cm,bottom=2.1cm]{geometry}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.84]{beramono}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{graphicx,booktabs,array,float,caption}
+\usepackage{fancyhdr,titlesec,lastpage,needspace,etoolbox,xurl}
+\usepackage{fvextra}
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{×}{\ensuremath{\times}}
+\definecolor{accent}{HTML}{24557F}
+\definecolor{inkgray}{HTML}{566473}
+\titleformat{\section}{\LARGE\bfseries\color{accent}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{inkgray}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{13pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\pretocmd{\section}{\clearpage}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{inkgray}{Cybersecurity Lab}}
+\fancyhead[R]{\footnotesize\textcolor{inkgray}{\DocumentTitle}}
+\fancyfoot[L]{\footnotesize\textcolor{inkgray}{Alan Salazar}}
+\fancyfoot[R]{\footnotesize\textcolor{inkgray}{\thepage\ /\ \pageref*{LastPage}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\captionsetup{font={small,color=inkgray},labelformat=empty,labelsep=none,justification=centering,skip=6pt}
+\floatplacement{figure}{H}
+\newcommand{\tablefont}{\small}
+\AtBeginEnvironment{longtable}{\tablefont\setstretch{1.02}}
+\setlength{\tabcolsep}{4pt}
+\AtBeginDocument{\setlength{\LTpre}{9pt}\setlength{\LTpost}{2pt}}
+\renewcommand{\arraystretch}{1.2}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=leftline,rulecolor=\color{accent},framesep=8pt}
+\ifdefined\Highlighting\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=leftline,rulecolor=\color{accent},framesep=8pt}\fi
+\setlength{\emergencystretch}{3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\AtBeginDocument{%
+\thispagestyle{empty}
+{\color{accent}\rule{\linewidth}{2.5pt}}\\[0.9cm]
+{\large\color{inkgray} Cybersecurity Lab}\\[0.35cm]
+{\Huge\bfseries\color{accent}\raggedright \DocumentTitle\par}
+\vspace{0.35cm}
+{\large\raggedright \DocumentSubtitle\par}
+\vspace{0.6cm}
+{\normalsize Alan Salazar \quad\textcolor{inkgray}{\url{https://github.com/alanslzrr/cybersecurity-lab}}}\\[0.7cm]
+{\color{accent}\rule{\linewidth}{0.6pt}}
+\vspace{0.4cm}
+}
+% The contents share the first page with the title.
+\makeatletter
+\renewcommand{\tableofcontents}{{\large\bfseries Contents\par}\vspace{0.2cm}{\small\setstretch{1.0}\@starttoc{toc}}}
+\makeatother
