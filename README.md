@@ -38,7 +38,7 @@ The PDF files are built from the same documents.
 
 ## Reproduce the exercises
 
-Requirements: Docker with Compose, Python 3.12 or later, `make` and `jq`.
+Requirements: Docker with Compose, Python 3.12 or later, `make` and `jq`. The tests and the tools need `pip install -r requirements-dev.txt`.
 
 | Command | Result |
 |---|---|
