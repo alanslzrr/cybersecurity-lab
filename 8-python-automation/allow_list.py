@@ -96,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         allowed = args.list.read_text(encoding="utf-8").splitlines()
         result = revoke(allowed, args.remove.read_text(encoding="utf-8").splitlines())
+        if result.removed and not args.dry_run:
+            write_atomically(args.list, result.lines)
     except (InvalidEntry, OSError) as error:
         print(f"error: {error}. Nothing was changed.", file=sys.stderr)
         return 2
@@ -105,8 +107,6 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{label}: {entry}")
     before, after = len(networks(allowed)), len(networks(result.lines))
     print(f"entries: {before} -> {after}" + (" (dry run)" if args.dry_run else ""))
-    if result.removed and not args.dry_run:
-        write_atomically(args.list, result.lines)
     return 1 if result.partial else 0
 
 

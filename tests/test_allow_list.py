@@ -45,6 +45,22 @@ def test_invalid_entry_changes_nothing(tmp_path, capsys):
     assert "line 2" in capsys.readouterr().err
 
 
+def test_failed_write_changes_nothing(tmp_path, capsys, monkeypatch):
+    def full_disk(*_):
+        raise OSError("No space left on device")
+
+    target, revoked = tmp_path / "list.txt", tmp_path / "revoked.txt"
+    target.write_text("192.0.2.1\n")
+    revoked.write_text("192.0.2.1\n")
+    monkeypatch.setattr(allow_list.os, "replace", full_disk)
+    assert allow_list.main([str(target), "--remove", str(revoked)]) == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "Nothing was changed" in output.err
+    assert target.read_text() == "192.0.2.1\n"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["list.txt", "revoked.txt"]
+
+
 @pytest.mark.parametrize("dry_run", [True, False])
 def test_example_files(tmp_path, dry_run):
     folder = ROOT / "8-python-automation"
