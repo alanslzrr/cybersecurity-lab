@@ -1,0 +1,38 @@
+
+# New employee
+$ useradd -m -s /bin/bash -g catalogue -c 'Sara Otero' sotero
+$ echo 'sotero:ch4nge-at-first-login' | chpasswd && chage -d 0 -M 180 -W 14 sotero
+$ id sotero
+uid=1004(sotero) gid=1000(catalogue) groups=1000(catalogue)
+$ chage -l sotero | head -3
+Last password change					: password must be changed
+Password expires					: password must be changed
+Password inactive					: password must be changed
+
+# Transfer: Marco moves from catalogue to finance and inherits a file
+$ usermod -g finance mleal
+$ id mleal
+uid=1001(mleal) gid=1001(finance) groups=1001(finance)
+$ find / -xdev -user mleal -group catalogue -not -path '/proc/*' 2>/dev/null
+$ chown sotero:catalogue /srv/catalogue/supplier_terms.csv && ls -l /srv/catalogue/supplier_terms.csv
+-rw-rw-r-- 1 sotero catalogue 26 Dec 25 07:27 /srv/catalogue/supplier_terms.csv
+
+# Additional group, keeping the main one
+$ usermod -aG operations nvidal && id nvidal
+uid=1000(nvidal) gid=1000(catalogue) groups=1000(catalogue),1002(operations)
+
+# Limited administrative rights
+$ echo '%operations ALL=(root) /usr/bin/tail -n 200 /srv/logs/2024/vpn.log' > /etc/sudoers.d/operations && chmod 440 /etc/sudoers.d/operations && visudo -cf /etc/sudoers.d/operations
+/etc/sudoers.d/operations: parsed OK
+$ sudo -l -U trivas | tail -2
+User trivas may run the following commands on files01:
+    (root) /usr/bin/tail -n 200 /srv/logs/2024/vpn.log
+
+# Departure
+$ usermod -L -e 1 trivas && passwd -S trivas
+trivas L 2026-12-25 0 99999 7 -1
+$ tar -czf /root/trivas-home.tgz -C /home trivas && userdel -r trivas; id trivas
+userdel: trivas mail spool (/var/mail/trivas) not found
+id: 'trivas': no such user
+$ find / -xdev \( -nouser -o -nogroup \) -print 2>/dev/null | wc -l
+0

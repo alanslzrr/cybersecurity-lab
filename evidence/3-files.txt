@@ -1,0 +1,41 @@
+
+# Locate
+$ find /srv/logs -type f -printf '%TY-%Tm-%Td %6s %p\n' | sort
+2023-11-02     42 /srv/logs/backup-old.log
+2026-12-25     42 /srv/logs/2024/backup.log
+2026-12-25  15040 /srv/logs/2024/vpn.log
+$ find /srv/logs -name '*.log' ! -newermt 2024-01-01
+/srv/logs/backup-old.log
+
+# Filter
+$ wc -l < logs/2024/vpn.log
+240
+$ grep -c LOGIN_FAILED logs/2024/vpn.log
+30
+$ grep LOGIN_FAILED logs/2024/vpn.log | head -4
+2024-05-14T00:30:00 vpn01 LOGIN_FAILED user=trivas src=198.51.100.23
+2024-05-14T01:06:00 vpn01 LOGIN_FAILED user=root src=203.0.113.45
+2024-05-14T01:42:00 vpn01 LOGIN_FAILED user=admin src=203.0.113.45
+2024-05-14T02:54:00 vpn01 LOGIN_FAILED user=trivas src=198.51.100.23
+$ grep LOGIN_FAILED logs/2024/vpn.log | awk '{print $4, $5}' | sort | uniq -c | sort -rn
+     10 user=trivas src=198.51.100.23
+     10 user=root src=203.0.113.45
+     10 user=admin src=203.0.113.45
+
+# Organise
+$ mkdir -p archive/2023 && mv logs/backup-old.log archive/2023/ && ls archive/2023
+backup-old.log
+$ rm -i incoming/*.tmp < /dev/null; ls -A incoming
+rm: remove regular file 'incoming/~lock.tmp'? invoice-0412.pdf
+invoice-0413.pdf
+~lock.tmp
+$ rm incoming/~lock.tmp && ls -A incoming
+invoice-0412.pdf
+invoice-0413.pdf
+
+# Preserve evidence
+$ grep 'src=203.0.113.45' logs/2024/vpn.log > archive/vpn-203.0.113.45.log
+$ sha256sum archive/vpn-203.0.113.45.log | tee archive/SHA256SUMS
+b54e6bd920ef1bd42b7ca0ba0413307ecc2423e012c240b8c74068a55d3e46d3  archive/vpn-203.0.113.45.log
+$ chmod 440 archive/vpn-203.0.113.45.log && sha256sum -c archive/SHA256SUMS
+archive/vpn-203.0.113.45.log: OK

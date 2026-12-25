@@ -1,0 +1,57 @@
+
+# State before the review
+$ ls -la /srv/catalogue
+total 28
+drwxrwxrwx 4 nvidal catalogue 4096 Dec 25 07:27 .
+drwxr-xr-x 1 root   root      4096 Dec 25 07:27 ..
+-rw-r--r-- 1 nvidal catalogue   43 Dec 25 07:27 .sync.conf
+drwxrwxr-x 2 nvidal catalogue 4096 Dec 25 07:27 drafts
+drwxr-xr-x 2 nvidal catalogue 4096 Dec 25 07:27 exports
+-rw-rw-rw- 1 nvidal catalogue   39 Dec 25 07:27 prices.csv
+-rw-rw-r-- 1 nvidal catalogue   26 Dec 25 07:27 supplier_terms.csv
+$ find /srv/catalogue -perm -o+w -printf '%M %u:%g %p\n'
+drwxrwxrwx nvidal:catalogue /srv/catalogue
+-rw-rw-rw- nvidal:catalogue /srv/catalogue/prices.csv
+-rwxrwxrwx nvidal:catalogue /srv/catalogue/exports/export.sh
+
+# Corrections
+$ chmod 640 prices.csv supplier_terms.csv
+$ chmod 600 .sync.conf
+$ chmod 750 exports/export.sh && chmod 640 drafts/spring.md
+$ chmod 2770 /srv/catalogue drafts exports
+$ setfacl -m u:iprado:--x /srv/catalogue && setfacl -m u:iprado:r-- prices.csv
+
+# State after the review
+$ ls -la /srv/catalogue
+total 48
+drwxrws---+ 1 nvidal catalogue 4096 Dec 25 07:27 .
+drwxr-xr-x  1 root   root      4096 Dec 25 07:27 ..
+-rw-------  1 nvidal catalogue   43 Dec 25 07:27 .sync.conf
+drwxrws---  1 nvidal catalogue 4096 Dec 25 07:27 drafts
+drwxrws---  1 nvidal catalogue 4096 Dec 25 07:27 exports
+-rw-r-----+ 1 nvidal catalogue   39 Dec 25 07:27 prices.csv
+-rw-r-----  1 nvidal catalogue   26 Dec 25 07:27 supplier_terms.csv
+$ getfacl --omit-header prices.csv
+user::rw-
+user:iprado:r--
+group::r--
+mask::r--
+other::---
+
+$ find /srv/catalogue -perm /o+rwx | wc -l
+0
+
+# Check with real accounts
+$ sudo -u iprado head -2 /srv/catalogue/prices.csv
+sku,price
+BR-1001,129.00
+$ sudo -u iprado cat /srv/catalogue/.sync.conf
+cat: /srv/catalogue/.sync.conf: Permission denied
+$ sudo -u mleal sh -c 'cat /srv/catalogue/.sync.conf'
+cat: /srv/catalogue/.sync.conf: Permission denied
+$ sudo -u trivas ls /srv/catalogue
+ls: cannot open directory '/srv/catalogue': Permission denied
+$ sudo -u mleal touch /srv/catalogue/drafts/autumn.md && ls -l /srv/catalogue/drafts
+total 4
+-rw-r--r-- 1 mleal  catalogue  0 Dec 25 07:30 autumn.md
+-rw-r----- 1 nvidal catalogue 31 Dec 25 07:27 spring.md
