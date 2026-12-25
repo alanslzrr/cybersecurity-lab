@@ -3,7 +3,11 @@
 [![Checks](https://github.com/alanslzrr/cybersecurity-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/alanslzrr/cybersecurity-lab/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Practical cybersecurity exercises on a small company that runs in Docker. Each exercise starts from a problem, reproduces it, corrects it and repeats the test. The commands, the network captures and the results are in the repository.
+**Security problems that can be reproduced, corrected and tested again.**
+
+This laboratory comes from the need to check a security measure with evidence instead of only describing it. Its main value is that the results can be checked: anyone can repeat the attack, apply the correction and see that the problem is gone.
+
+The exercises take place in a small company that runs in Docker. Each exercise starts from a problem, reproduces it, corrects it and repeats the test. The commands, the network captures and the results are in the repository.
 
 **Technologies:** Linux · Docker · tcpdump · Wireshark · Suricata · Splunk · Elasticsearch and Kibana · MariaDB · nginx · OpenSSL · Python
 
