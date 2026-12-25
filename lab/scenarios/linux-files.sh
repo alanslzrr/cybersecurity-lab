@@ -1,0 +1,18 @@
+. /scenarios/run.sh
+cd /srv || exit 1
+say "Locate"
+run "find /srv/logs -type f -printf '%TY-%Tm-%Td %6s %p\n' | sort"
+run "find /srv/logs -name '*.log' ! -newermt 2024-01-01"
+say "Filter"
+run "wc -l < logs/2024/vpn.log"
+run "grep -c LOGIN_FAILED logs/2024/vpn.log"
+run "grep LOGIN_FAILED logs/2024/vpn.log | head -4"
+run "grep LOGIN_FAILED logs/2024/vpn.log | awk '{print \$4, \$5}' | sort | uniq -c | sort -rn"
+say "Organise"
+run "mkdir -p archive/2023 && mv logs/backup-old.log archive/2023/ && ls archive/2023"
+run "rm -i incoming/*.tmp < /dev/null; ls -A incoming"
+run "rm incoming/~lock.tmp && ls -A incoming"
+say "Preserve evidence"
+run "grep 'src=203.0.113.45' logs/2024/vpn.log > archive/vpn-203.0.113.45.log"
+run "sha256sum archive/vpn-203.0.113.45.log | tee archive/SHA256SUMS"
+run "chmod 440 archive/vpn-203.0.113.45.log && sha256sum -c archive/SHA256SUMS"
