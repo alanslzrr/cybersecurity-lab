@@ -1,0 +1,61 @@
+
+# Name resolution and first request
+ws-010$ dig @10.20.0.53 +noall +answer +stats shop.brisa.example | grep -v WHEN
+shop.brisa.example.	0	IN	A	10.20.0.80
+;; Query time: 1 msec
+;; SERVER: 10.20.0.53#53(10.20.0.53) (UDP)
+;; MSG SIZE  rcvd: 63
+
+ws-010$ curl -s -o /dev/null -w 'HTTP %{http_code}, %{size_download} bytes from %{remote_ip}:%{remote_port}\n' http://shop.brisa.example/
+HTTP 200, 131 bytes from 10.20.0.80:80
+
+# Interfaces available for capture
+ws-010$ ip -4 -brief address
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if858       UP             10.20.0.10/24 
+ws-010$ tcpdump -D | head -4
+1.eth0 [Up, Running, Connected]
+2.any (Pseudo-device that captures on all interfaces) [Up, Running]
+3.lo [Up, Running, Loopback]
+4.tunl0 [none]
+
+# Contents of the capture
+ws-010$ tcpdump -nn -r /captures/01-browse.pcap 2>/dev/null
+07:28:45.833692 IP 10.20.0.10.51792 > 10.20.0.53.53: 12087+ [1au] A? shop.brisa.example. (59)
+07:28:45.833947 IP 10.20.0.53.53 > 10.20.0.10.51792: 12087* 1/0/1 A 10.20.0.80 (63)
+07:28:45.931014 IP 10.20.0.10.48261 > 10.20.0.53.53: 57981+ A? shop.brisa.example. (36)
+07:28:45.931042 IP 10.20.0.10.50802 > 10.20.0.53.53: 34687+ AAAA? shop.brisa.example. (36)
+07:28:45.931113 IP 10.20.0.53.53 > 10.20.0.10.48261: 57981* 1/0/0 A 10.20.0.80 (52)
+07:28:45.931134 IP 10.20.0.53.53 > 10.20.0.10.50802: 34687 NXDomain 0/0/0 (36)
+07:28:45.931343 IP 10.20.0.10.44758 > 10.20.0.80.80: Flags [S], seq 3244598427, win 64240, options [mss 1460,sackOK,TS val 1541373109 ecr 0,nop,wscale 10], length 0
+07:28:45.931407 IP 10.20.0.80.80 > 10.20.0.10.44758: Flags [S.], seq 2425623610, ack 3244598428, win 65160, options [mss 1460,sackOK,TS val 1663973613 ecr 1541373109,nop,wscale 10], length 0
+07:28:45.931413 IP 10.20.0.10.44758 > 10.20.0.80.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 1541373109 ecr 1663973613], length 0
+07:28:45.931455 IP 10.20.0.10.44758 > 10.20.0.80.80: Flags [P.], seq 1:83, ack 1, win 63, options [nop,nop,TS val 1541373109 ecr 1663973613], length 82: HTTP: GET / HTTP/1.1
+07:28:45.931463 IP 10.20.0.80.80 > 10.20.0.10.44758: Flags [.], ack 83, win 64, options [nop,nop,TS val 1663973613 ecr 1541373109], length 0
+07:28:45.931917 IP 10.20.0.80.80 > 10.20.0.10.44758: Flags [P.], seq 1:238, ack 83, win 64, options [nop,nop,TS val 1663973614 ecr 1541373109], length 237: HTTP: HTTP/1.1 200 OK
+07:28:45.931924 IP 10.20.0.10.44758 > 10.20.0.80.80: Flags [.], ack 238, win 63, options [nop,nop,TS val 1541373110 ecr 1663973614], length 0
+07:28:45.931985 IP 10.20.0.80.80 > 10.20.0.10.44758: Flags [P.], seq 238:369, ack 83, win 64, options [nop,nop,TS val 1663973614 ecr 1541373110], length 131: HTTP
+07:28:45.931992 IP 10.20.0.10.44758 > 10.20.0.80.80: Flags [.], ack 369, win 63, options [nop,nop,TS val 1541373110 ecr 1663973614], length 0
+07:28:45.932056 IP 10.20.0.10.44758 > 10.20.0.80.80: Flags [F.], seq 83, ack 369, win 63, options [nop,nop,TS val 1541373110 ecr 1663973614], length 0
+07:28:45.932081 IP 10.20.0.80.80 > 10.20.0.10.44758: Flags [F.], seq 369, ack 84, win 64, options [nop,nop,TS val 1663973614 ecr 1541373110], length 0
+07:28:45.932083 IP 10.20.0.10.44758 > 10.20.0.80.80: Flags [.], ack 370, win 63, options [nop,nop,TS val 1541373110 ecr 1663973614], length 0
+
+# Headers of the first two packets
+ws-010$ tcpdump -nn -v -c 2 -r /captures/01-browse.pcap 2>/dev/null
+07:28:45.833692 IP (tos 0x0, ttl 64, id 30759, offset 0, flags [none], proto UDP (17), length 87)
+    10.20.0.10.51792 > 10.20.0.53.53: 12087+ [1au] A? shop.brisa.example. (59)
+07:28:45.833947 IP (tos 0x0, ttl 64, id 54961, offset 0, flags [DF], proto UDP (17), length 91)
+    10.20.0.53.53 > 10.20.0.10.51792: 12087* 1/0/1 shop.brisa.example. A 10.20.0.80 (63)
+
+# Request in hexadecimal and ASCII
+ws-010$ tcpdump -nn -X -r /captures/01-browse.pcap 'tcp port 80 and tcp[tcpflags] & tcp-push != 0 and src host 10.20.0.10' 2>/dev/null
+07:28:45.931455 IP 10.20.0.10.44758 > 10.20.0.80.80: Flags [P.], seq 3244598428:3244598510, ack 2425623611, win 63, options [nop,nop,TS val 1541373109 ecr 1663973613], length 82: HTTP: GET / HTTP/1.1
+	0x0000:  4500 0086 9165 4000 4006 948b 0a14 000a  E....e@.@.......
+	0x0010:  0a14 0050 aed6 0050 c164 a49c 9094 143b  ...P...P.d.....;
+	0x0020:  8018 003f 14fa 0000 0101 080a 5bdf 7cb5  ...?........[.|.
+	0x0030:  632e 38ed 4745 5420 2f20 4854 5450 2f31  c.8.GET./.HTTP/1
+	0x0040:  2e31 0d0a 486f 7374 3a20 7368 6f70 2e62  .1..Host:.shop.b
+	0x0050:  7269 7361 2e65 7861 6d70 6c65 0d0a 5573  risa.example..Us
+	0x0060:  6572 2d41 6765 6e74 3a20 6375 726c 2f37  er-Agent:.curl/7
+	0x0070:  2e38 382e 310d 0a41 6363 6570 743a 202a  .88.1..Accept:.*
+	0x0080:  2f2a 0d0a 0d0a                           /*....
