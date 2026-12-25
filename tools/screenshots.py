@@ -22,7 +22,6 @@ import splunk  # noqa: E402
 START, END = 1714953600, 1715558400  # 6 to 13 May 2024, UTC
 TERMINAL = {
     "terminal-tcpdump": ("6.1-browse.txt", "# Contents of the capture", "# Headers"),
-    "terminal-syn-flood": ("2.2-syn-flood.txt", "# During the flood", "# Captured traffic"),
     "terminal-permissions": ("3-permissions.txt", "# State before", "# Check with"),
     "terminal-suricata": ("7.1-suricata.txt", "# Alerts", "# One alert"),
 }
