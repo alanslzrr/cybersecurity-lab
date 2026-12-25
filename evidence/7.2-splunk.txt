@@ -1,0 +1,36 @@
+# Volume by host
+index=lab | stats count BY host, sourcetype
+
+host    sourcetype       count
+------  ---------------  -----
+mail01  linux_secure     1710
+web01   access_combined  5898
+web02   access_combined  7902
+
+# Failed root logins on the mail server
+index=lab host=mail01 "Failed password for root" | stats count
+
+count
+-----
+501
+
+# Sources with more than 20 failures
+index=lab host=mail01 "Failed password for root" | rex "from (?<src>\S+) port" | stats count, min(_time) AS first, max(_time) AS last BY src | where count > 20 | eval first=strftime(first, "%F %T"), last=strftime(last, "%F %T")
+
+src           count  first                last
+------------  -----  -------------------  -------------------
+203.0.113.45  412    2024-05-09 02:04:01  2024-05-09 02:45:08
+
+# Accounts opened after repeated failures
+index=lab host=mail01 ("Failed password" OR "Accepted") | rex "(?<result>Failed|Accepted) \w+ for (invalid user )?(?<user>\S+) from (?<src>\S+)" | stats count(eval(result="Failed")) AS failures, count(eval(result="Accepted")) AS accepted, max(eval(if(result="Accepted", _time, null()))) AS success BY user, src | where failures > 5 AND accepted > 0 | eval success=strftime(success, "%F %T")
+
+user    src            failures  accepted  success
+------  -------------  --------  --------  -------------------
+backup  198.51.100.23  37        1         2024-05-09 12:54:00
+
+# Clients that read many different orders
+index=lab sourcetype=access_combined uri_path="/orders/*" status=200 | stats count, dc(uri_path) AS distinct_orders, values(host) AS server, values(useragent) AS agent BY clientip | where distinct_orders > 50
+
+clientip       count  distinct_orders  server  agent
+-------------  -----  ---------------  ------  --------------------
+203.0.113.177  1800   1800             web02   python-requests/2.31
