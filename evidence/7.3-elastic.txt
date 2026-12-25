@@ -1,0 +1,62 @@
+# Who received the message
+FROM lab-events
+| WHERE event.dataset == "mail" AND url.domain == "signin.brisa-support.example"
+| STATS messages = COUNT(*), recipients = COUNT_DISTINCT(user.name) BY email.from.address, email.subject
+
+messages  recipients  email.from.address                email.subject
+--------  ----------  --------------------------------  ---------------------------------
+9         9           it-support@brisa-support.example  Your mailbox will be closed today
+
+# Who opened the site
+FROM lab-events
+| WHERE event.dataset == "proxy" AND url.domain == "signin.brisa-support.example"
+| STATS visits = COUNT(*), first_seen = MIN(@timestamp) BY user.name, host.name
+| SORT first_seen
+
+visits  first_seen                user.name  host.name
+------  ------------------------  ---------  ---------
+2       2024-05-08T09:16:01.000Z  lbello     ws-025
+2       2024-05-08T09:23:01.000Z  nduarte    ws-027
+1       2024-05-08T09:30:01.000Z  bcano      ws-016
+1       2024-05-08T09:37:01.000Z  tibarra    ws-032
+1       2024-05-08T09:44:01.000Z  sharo      ws-031
+
+# Who submitted the form
+FROM lab-events
+| WHERE event.dataset == "proxy" AND url.domain == "signin.brisa-support.example" AND http.request.method == "POST"
+| KEEP @timestamp, user.name, host.name, url.path, http.request.body.bytes
+| SORT @timestamp
+
+@timestamp                user.name  host.name  url.path  http.request.body.bytes
+------------------------  ---------  ---------  --------  -----------------------
+2024-05-08T09:16:49.000Z  lbello     ws-025     /login    61
+2024-05-08T09:23:49.000Z  nduarte    ws-027     /login    62
+
+# Address of the site
+FROM lab-events
+| WHERE event.dataset == "dns" AND dns.question.name == "signin.brisa-support.example"
+| STATS queries = COUNT(*) BY dns.resolved_ip
+
+queries  dns.resolved_ip
+-------  ---------------
+7        203.0.113.80
+
+# Other domains on the same address
+FROM lab-events
+| WHERE event.dataset == "dns" AND dns.resolved_ip == "203.0.113.80"
+| STATS queries = COUNT(*), users = COUNT_DISTINCT(user.name) BY dns.question.name
+| SORT queries DESC
+
+queries  users  dns.question.name
+-------  -----  ------------------------------
+7        5      signin.brisa-support.example
+1        1      billing.brisa-invoices.example
+
+# Traffic to the second domain
+FROM lab-events
+| WHERE event.dataset == "proxy" AND destination.ip == "203.0.113.80" AND url.domain != "signin.brisa-support.example"
+| KEEP @timestamp, user.name, host.name, url.domain, url.path, http.request.method
+
+@timestamp                user.name  host.name  url.domain                      url.path  http.request.method
+------------------------  ---------  ---------  ------------------------------  --------  -------------------
+2024-05-09T12:12:01.000Z  mcano      ws-026     billing.brisa-invoices.example  /invoice  GET
