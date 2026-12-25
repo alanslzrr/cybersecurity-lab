@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1040 400" width="1040" height="400" role="img">
+<title>Attack tree for reading the orders of other customers</title>
+<defs><marker id="head7b8896" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7b8896"/></marker><marker id="head24557f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24557f"/></marker><marker id="heada83c32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a83c32"/></marker><marker id="head2a7353" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a7353"/></marker><marker id="head94630c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94630c"/></marker></defs>
+<rect width="1040" height="400" rx="14" fill="#ffffff"/>
+<rect x="350" y="30" width="340" height="62" rx="8" fill="#faecea" stroke="#a83c32" stroke-width="1.5"/>
+<text x="364" y="57.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2733" text-anchor="start">Read the orders of other customers</text>
+<text x="364" y="75.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Objective of the attacker</text>
+<rect x="40" y="160" width="270" height="76" rx="8" fill="#eaf1f7" stroke="#24557f" stroke-width="1.5"/>
+<text x="54" y="194.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2733" text-anchor="start">Change the order number</text>
+<text x="54" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Needs one normal account</text>
+<rect x="385" y="160" width="270" height="76" rx="8" fill="#eaf1f7" stroke="#24557f" stroke-width="1.5"/>
+<text x="399" y="194.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2733" text-anchor="start">Use another person&#x27;s session</text>
+<text x="399" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Needs to deceive a customer</text>
+<rect x="730" y="160" width="270" height="76" rx="8" fill="#eaf1f7" stroke="#24557f" stroke-width="1.5"/>
+<text x="744" y="194.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2733" text-anchor="start">Query the database</text>
+<text x="744" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Needs an error in the application</text>
+<rect x="40" y="300" width="270" height="70" rx="8" fill="#faecea" stroke="#a83c32" stroke-width="1.5"/>
+<text x="54" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2733" text-anchor="start">No ownership check</text>
+<text x="54" y="349.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Confirmed, difficulty: very low</text>
+<rect x="385" y="300" width="270" height="70" rx="8" fill="#fbf2de" stroke="#94630c" stroke-width="1.5"/>
+<text x="399" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2733" text-anchor="start">Look-alike site</text>
+<text x="399" y="349.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Seen in 7.3, difficulty: medium</text>
+<rect x="730" y="300" width="270" height="70" rx="8" fill="#e9f4ee" stroke="#2a7353" stroke-width="1.5"/>
+<text x="744" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2733" text-anchor="start">Excessive privileges</text>
+<text x="744" y="349.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#566473" text-anchor="start">Corrected in 4.7, difficulty: high</text>
+<path d="M175 160 L175 125 L450 125 L450 92" fill="none" stroke="#7b8896" stroke-width="1.8" marker-end="url(#head7b8896)"/>
+<path d="M520 160 L520 92" fill="none" stroke="#7b8896" stroke-width="1.8" marker-end="url(#head7b8896)"/>
+<path d="M865 160 L865 125 L590 125 L590 92" fill="none" stroke="#7b8896" stroke-width="1.8" marker-end="url(#head7b8896)"/>
+<path d="M175 300 L175 236" fill="none" stroke="#a83c32" stroke-width="1.8" marker-end="url(#heada83c32)"/>
+<path d="M520 300 L520 236" fill="none" stroke="#94630c" stroke-width="1.8" marker-end="url(#head94630c)"/>
+<path d="M865 300 L865 236" fill="none" stroke="#2a7353" stroke-width="1.8" marker-end="url(#head2a7353)"/>
+</svg>
