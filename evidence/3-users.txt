@@ -1,4 +1,11 @@
 
+# Starting point: a file written by Marco and a log that only root can open
+$ sudo -u mleal sh -c 'echo "Review of supplier terms" > /srv/catalogue/drafts/supplier-review.md'
+$ chown root:root /srv/logs/2024/vpn.log && chmod 600 /srv/logs/2024/vpn.log && ls -l /srv/logs/2024/vpn.log
+-rw------- 1 root root 15040 Dec 25 07:27 /srv/logs/2024/vpn.log
+$ sudo -u trivas head -1 /srv/logs/2024/vpn.log
+head: cannot open '/srv/logs/2024/vpn.log' for reading: Permission denied
+
 # New employee
 $ useradd -m -s /bin/bash -g catalogue -c 'Sara Otero' sotero
 $ echo 'sotero:ch4nge-at-first-login' | chpasswd && chage -d 0 -M 180 -W 14 sotero
@@ -9,13 +16,14 @@ Last password change					: password must be changed
 Password expires					: password must be changed
 Password inactive					: password must be changed
 
-# Transfer: Marco moves from catalogue to finance and inherits a file
+# Transfer: Marco moves from catalogue to finance
 $ usermod -g finance mleal
 $ id mleal
 uid=1001(mleal) gid=1001(finance) groups=1001(finance)
 $ find / -xdev -user mleal -group catalogue -not -path '/proc/*' 2>/dev/null
-$ chown sotero:catalogue /srv/catalogue/supplier_terms.csv && ls -l /srv/catalogue/supplier_terms.csv
--rw-rw-r-- 1 sotero catalogue 26 Dec 25 07:27 /srv/catalogue/supplier_terms.csv
+/srv/catalogue/drafts/supplier-review.md
+$ chown sotero:catalogue /srv/catalogue/drafts/supplier-review.md && ls -l /srv/catalogue/drafts/supplier-review.md
+-rw-r--r-- 1 sotero catalogue 25 Dec 25 08:17 /srv/catalogue/drafts/supplier-review.md
 
 # Additional group, keeping the main one
 $ usermod -aG operations nvidal && id nvidal
