@@ -1,0 +1,40 @@
+
+# Encoding is not encryption
+$ base64 -w0 suppliers.csv; echo
+c3VwcGxpZXIsaWJhbgpBbHRvLEVTMDAgMDAwMCAwMDAwIDAwMDAgMDAwMCAwMDAwCg==
+$ base64 -w0 suppliers.csv | base64 -d
+supplier,iban
+Alto,ES00 0000 0000 0000 0000 0000
+
+# Symmetric encryption with a derived key
+$ openssl rand -hex 32 > session.key && wc -c session.key
+65 session.key
+$ openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in suppliers.csv -out suppliers.enc -pass file:session.key
+$ head -c 8 suppliers.enc; echo; xxd -l 32 suppliers.enc 2>/dev/null || od -An -tx1 -N32 suppliers.enc
+Salted__
+ 53 61 6c 74 65 64 5f 5f bd 51 ab d8 ad 9e 29 c5
+ 9b e5 2d ce 03 09 b1 c1 5a cf a2 8d 1a 02 ca 1d
+$ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in suppliers.enc -pass pass:wrong 2>&1 >/dev/null | head -1
+bad decrypt
+
+# The session key travels encrypted with the public key of the recipient
+$ openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out finance.key 2>/dev/null && openssl pkey -in finance.key -pubout -out finance.pub
+$ openssl pkeyutl -encrypt -pubin -inkey finance.pub -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in session.key -out session.key.enc && wc -c session.key.enc
+384 session.key.enc
+$ rm session.key suppliers.csv && ls
+SHA256SUMS
+SHA256SUMS.sig
+finance.key
+finance.pub
+install.sh
+prices.csv
+release.key
+release.pub
+session.key.enc
+suppliers.enc
+
+# Recovery by the recipient
+$ openssl pkeyutl -decrypt -inkey finance.key -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in session.key.enc -out session.key
+$ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in suppliers.enc -pass file:session.key
+supplier,iban
+Alto,ES00 0000 0000 0000 0000 0000

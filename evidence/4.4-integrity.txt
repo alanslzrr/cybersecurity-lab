@@ -1,0 +1,30 @@
+
+# Baseline of the published files
+$ sha256sum install.sh prices.csv > SHA256SUMS && cat SHA256SUMS
+bc792e0dd5899095815d4977b9428fcaf6836519103a7c8819cb30938f52784b  install.sh
+06033a91a9d18aa285252cfc5761adbe5e77086ce1bb914c986103fe8ab2cee6  prices.csv
+
+# The installer is modified without changing its size
+$ wc -c install.sh
+45 install.sh
+$ sed -i 's/1.4/1.5/' install.sh && wc -c install.sh
+45 install.sh
+$ sha256sum -c SHA256SUMS
+install.sh: FAILED
+prices.csv: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+
+# Whoever changes the file can also change the baseline
+$ sha256sum install.sh prices.csv > SHA256SUMS && sha256sum -c SHA256SUMS
+install.sh: OK
+prices.csv: OK
+
+# A signature closes that gap
+$ sed -i 's/1.5/1.4/' install.sh && sha256sum install.sh prices.csv > SHA256SUMS
+$ openssl genpkey -algorithm ed25519 -out release.key && openssl pkey -in release.key -pubout -out release.pub
+$ openssl pkeyutl -sign -inkey release.key -rawin -in SHA256SUMS -out SHA256SUMS.sig
+$ openssl pkeyutl -verify -pubin -inkey release.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
+Signature Verified Successfully
+$ sed -i 's/1.4/1.5/' install.sh && sha256sum install.sh prices.csv > SHA256SUMS
+$ openssl pkeyutl -verify -pubin -inkey release.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
+Signature Verification Failure
